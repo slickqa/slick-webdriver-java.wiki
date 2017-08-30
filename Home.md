@@ -5,14 +5,14 @@
     public class ExamplePage extends PageInFlow {
 
         private WebDriverWrapper browserWrapper;
-        private PageElements inputElements = new PageElements(FindBy.tagName("input"));
+        private PageElement inputElement = new PageElement(FindBy.tagName("input"));
 
         public ExamplePage(WebDriverWrapper browserWrapper) {
             this.browserWrapper = browserWrapper;
         }
         
         public void listInputElements() {
-            ArrayList<PageElement> inputElementList = browserWrapper.getPageElements(inputElements);
+            ArrayList<PageElement> inputElementList = browserWrapper.getPageElements(inputElement);
             for (int x=0; x<inputElementList.size(); x++) {
                 PageElement element = inputElementList.get(x);
                 System.out.println("Input element: " + x + " has the id attribute value: " + browserWrapper.getAttribute(element, "id"));
