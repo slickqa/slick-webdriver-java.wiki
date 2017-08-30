@@ -58,9 +58,6 @@
     }
 
 ### Locate a PageElement within another PageElement
-protected PageElement inputElements = new PageElement("Examples Link", In.ParentElement(filesTable), FindBy.hrefContains("example"));
-public class GitHubPage extends PageInFlow {
-
     protected PageElement filesTable = new PageElement("Files table", FindBy.className("files"));
     protected PageElement inputElements = new PageElement("Examples Link", In.ParentElement(filesTable), FindBy.hrefContains("example"));
 
