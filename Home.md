@@ -1,7 +1,13 @@
 # Examples
 ### Locate list of PageElements
     public class ExamplePage extends PageInFlow {
-        protected PageElements inputElements = new PageElements(FindBy.tagName("input"));
+
+        private WebDriverWrapper browserWrapper;
+        private PageElements inputElements = new PageElements(FindBy.tagName("input"));
+
+        public ExamplePage(WebDriverWrapper browserWrapper) {
+            this.browserWrapper = browserWrapper;
+        }
         
         public void listInputElements() {
             ArrayList<PageElement> inputElementList = browserWrapper.getPageElements(inputElements);
@@ -16,7 +22,7 @@
         }
     }
 
-    public class PageElementExampleTests extends BaseUITest {
+    public class ExampleTests extends BaseUITest {
         @Test
         public void findListOfPageElementsTest() {
             ExamplePage examplePage = new ExamplePage(browserWrapper);
@@ -24,3 +30,27 @@
         }
     }
 
+### Locate single of PageElement
+    public class ExamplePage2 {
+        private WebDriverWrapper browserWrapper;
+        public static PageElement inputQueryBox = new PageElement("Google Query Box", FindBy.name("q"));
+        public static PageElement buttonGoogleSearch = new PageElement("Google Search Button", FindBy.value("Google Search"));
+
+        public ExamplePage2(WebDriverWrapper browserWrapper) {
+            this.browserWrapper = browserWrapper;
+        }
+
+        public void searchFor(String whatToSearchFor) {
+            browserWrapper.type(inputQueryBox, whatToSearchFor);
+            browserWrapper.click(buttonGoogleSearch);
+        }
+    }
+
+    public class Example2Tests extends BaseUITest {
+
+        @Test
+        public void interactWithElementsOnPage() {
+            ExamplePage2 examplePage2 = new ExamplePage2(browserWrapper);
+            examplePage2.searchFor("Kittens");
+        }
+    }
