@@ -65,7 +65,7 @@ public class GitHubPage extends PageInFlow {
     protected PageElement inputElements = new PageElement("Examples Link", In.ParentElement(filesTable), FindBy.hrefContains("example"));
 
 ### Locate a PageElement within an iFrame that has and ID
-    protected PageElement informationLink = new PageElement("FrameID", In.Frame("myDemoFrame"), FindBy.name("myElement"));
+    protected PageElement informationLink = new PageElement("FrameID", In.Frame("myDemoFrameID"), FindBy.name("myElement"));
 
 ### Locate a PageElement within an iFrame that does not have an ID
     protected PageElement demoIframe = new PageElement("Demo iFrame", FindBy.name("myDemoFrame"));
