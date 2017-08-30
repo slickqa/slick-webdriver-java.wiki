@@ -1,3 +1,5 @@
+### JavaDoc: http://www.slickqa.com/slick-webdriver-java/
+
 # Examples
 ### Locate list of PageElements
     public class ExamplePage extends PageInFlow {
