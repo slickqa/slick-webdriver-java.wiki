@@ -2,61 +2,19 @@
 
 # Examples
 ### Locate list of PageElements
-    public class ExamplePage{
-
-        private WebDriverWrapper browserWrapper;
-        private PageElement inputElement = new PageElement(FindBy.tagName("input"));
-
-        public ExamplePage(WebDriverWrapper browserWrapper) {
-            this.browserWrapper = browserWrapper;
-        }
-        
-        public void listInputElements() {
-            ArrayList<PageElement> inputElementList = browserWrapper.getPageElements(inputElement);
-            for (int x=0; x<inputElementList.size(); x++) {
-                PageElement element = inputElementList.get(x);
-                System.out.println("Input element: " + x + " has the id attribute value: " + browserWrapper.getAttribute(element, "id"));
-                if (browserWrapper.isVisible(element) & browserWrapper.isEnabled(element)) {
-                    System.out.println("Clicking on input element: " + x);
-                    browserWrapper.click(element);
-                }
-            }
-        }
-    }
-
-    public class ExampleTests {
-        @Test
-        public void findListOfPageElementsTest() {
-            ExamplePage examplePage = new ExamplePage(browserWrapper);
-            examplePage.listInputElements();
-        }
-    }
+        // defining Page Elements
+    PageElement inputElement = new PageElement(FindBy.tagName("input"));
+        // getting a list of Page Elements
+    ArrayList<PageElement> inputElementList = browserWrapper.getPageElements(inputElement);
 
 ### Locate single of PageElement
-    public class ExamplePage2 {
-        private WebDriverWrapper browserWrapper;
-        public static PageElement inputQueryBox = new PageElement("Google Query Box", FindBy.name("q"));
-        public static PageElement buttonGoogleSearch = new PageElement("Google Search Button", FindBy.value("Google Search"));
-
-        public ExamplePage2(WebDriverWrapper browserWrapper) {
-            this.browserWrapper = browserWrapper;
-        }
-
-        public void searchFor(String whatToSearchFor) {
-            browserWrapper.type(inputQueryBox, whatToSearchFor);
-            browserWrapper.click(buttonGoogleSearch);
-        }
-    }
-
-    public class Example2Tests {
-
-        @Test
-        public void interactWithElementsOnPage() {
-            ExamplePage2 examplePage2 = new ExamplePage2(browserWrapper);
-            examplePage2.searchFor("Kittens");
-        }
-    }
-
+        // defining Page Elements
+    PageElement inputQueryBox = new PageElement("Google Query Box", FindBy.name("q"));
+    PageElement buttonGoogleSearch = new PageElement("Google Search Button", FindBy.value("Google Search"));
+        // interacting with Page Elements
+    browserWrapper.type(inputQueryBox, "searching for stuff");
+    browserWrapper.click(buttonGoogleSearch);
+   
 ### Locate a PageElement within another PageElement
     protected PageElement filesTable = new PageElement("Files table", FindBy.className("files"));
     protected PageElement inputElements = new PageElement("Examples Link", In.ParentElement(filesTable), FindBy.hrefContains("example"));
