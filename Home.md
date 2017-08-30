@@ -2,7 +2,7 @@
 
 # Examples
 ### Locate list of PageElements
-    public class ExamplePage extends PageInFlow {
+    public class ExamplePage{
 
         private WebDriverWrapper browserWrapper;
         private PageElement inputElement = new PageElement(FindBy.tagName("input"));
@@ -24,7 +24,7 @@
         }
     }
 
-    public class ExampleTests extends BaseUITest {
+    public class ExampleTests {
         @Test
         public void findListOfPageElementsTest() {
             ExamplePage examplePage = new ExamplePage(browserWrapper);
@@ -48,7 +48,7 @@
         }
     }
 
-    public class Example2Tests extends BaseUITest {
+    public class Example2Tests {
 
         @Test
         public void interactWithElementsOnPage() {
