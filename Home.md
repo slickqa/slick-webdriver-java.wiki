@@ -3,7 +3,7 @@
 # Examples
 ### Locate list of PageElements
         // defining Page Elements
-    PageElement inputElement = new PageElement(FindBy.tagName("input"));
+    PageElement inputElement = new PageElement("input elements", FindBy.tagName("input"));
         // getting a list of Page Elements
     ArrayList<PageElement> inputElementList = browserWrapper.getPageElements(inputElement);
 
