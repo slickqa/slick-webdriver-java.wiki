@@ -5,7 +5,7 @@
         // defining Page Elements
     PageElement inputElement = new PageElement("Input Elements", FindBy.tagName("input"));
         // getting a list of Page Elements
-    ArrayList<PageElement> inputElementList = browserWrapper.getPageElements(inputElement);
+    List<PageElement> inputElementList = browserWrapper.getPageElements(inputElement);
 
 ### Locate single of PageElement
         // defining Page Elements
