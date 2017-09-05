@@ -20,7 +20,7 @@
     protected PageElement inputElements = new PageElement("Examples Link", In.ParentElement(filesTable), FindBy.hrefContains("example"));
 
 ### Locate a PageElement within another PageElement without defining the Parent PageElement explicitly
-    protected PageElement inputElements = new PageElement("Examples Link", In.ParentElement(FindBy.className("files"), FindBy.hrefContains("example"));
+    protected PageElement inputElements = new PageElement("Examples Link", In.ParentElement(FindBy.className("files")), FindBy.hrefContains("example"));
 
 ### Locate a PageElement within an iFrame that has and ID
     protected PageElement informationLink = new PageElement("FrameID", In.Frame("myDemoFrameID"), FindBy.name("myElement"));
