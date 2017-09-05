@@ -7,7 +7,7 @@
         // getting a list of Page Elements
     List<PageElement> inputElementList = browserWrapper.getPageElements(inputElement);
 
-### Locate single of PageElement
+### Locate single PageElement
         // defining Page Elements
     PageElement inputQueryBox = new PageElement("Google Query Box", FindBy.name("q"));
     PageElement buttonGoogleSearch = new PageElement("Google Search Button", FindBy.value("Google Search"));
@@ -19,9 +19,15 @@
     protected PageElement filesTable = new PageElement("Files table", FindBy.className("files"));
     protected PageElement inputElements = new PageElement("Examples Link", In.ParentElement(filesTable), FindBy.hrefContains("example"));
 
+### Locate a PageElement within another PageElement without defining the Parent PageElement explicitly
+    protected PageElement inputElements = new PageElement("Examples Link", In.ParentElement(FindBy.className("files"), FindBy.hrefContains("example"));
+
 ### Locate a PageElement within an iFrame that has and ID
     protected PageElement informationLink = new PageElement("FrameID", In.Frame("myDemoFrameID"), FindBy.name("myElement"));
 
 ### Locate a PageElement within an iFrame that does not have an ID
     protected PageElement demoIframe = new PageElement("Demo iFrame", FindBy.name("myDemoFrame"));
     protected PageElement forecastLink = new PageElement("Forecast Link", In.Frame(demoIframe), FindBy.attributeValue("data-qa", "forecast-link"));
+
+### Locate a PageElement by a specific attribute and value
+    protected PageElement imageAttributeValue = new PageElement("Image element by attribute value", FindBy.attributeValue("data-qa", "slick-logo"));
