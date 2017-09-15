@@ -46,10 +46,12 @@ PageElement checkBox1 = new PageElement("Checkbox", Relative.FollowedBySibling(F
 
 ### Locate a PageElement relative to a preceding sibling
 Given this html snippet:
+> 
 <div>
     <label>Need to click</label>
     <input type="checkbox">
 </div>
+> 
     
 
 PageElement checkBox1 = new PageElement("Checkbox", Relative.PrecededBySibling(FindBy.text("Need to click"), "input");
