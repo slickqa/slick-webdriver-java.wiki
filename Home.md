@@ -16,18 +16,30 @@
     browserWrapper.click(buttonGoogleSearch);
    
 ### Locate a PageElement within another PageElement
-    protected PageElement filesTable = new PageElement("Files table", FindBy.className("files"));
-    protected PageElement inputElements = new PageElement("Examples Link", In.ParentElement(filesTable), FindBy.hrefContains("example"));
+    PageElement filesTable = new PageElement("Files table", FindBy.className("files"));
+    PageElement inputElements = new PageElement("Examples Link", In.ParentElement(filesTable), FindBy.hrefContains("example"));
 
 ### Locate a PageElement within another PageElement without defining the Parent PageElement explicitly
-    protected PageElement inputElements = new PageElement("Examples Link", In.ParentElement(FindBy.className("files")), FindBy.hrefContains("example"));
+    PageElement inputElements = new PageElement("Examples Link", In.ParentElement(FindBy.className("files")), FindBy.hrefContains("example"));
 
 ### Locate a PageElement within an iFrame that has and ID
-    protected PageElement informationLink = new PageElement("FrameID", In.Frame("myDemoFrameID"), FindBy.name("myElement"));
+    PageElement informationLink = new PageElement("FrameID", In.Frame("myDemoFrameID"), FindBy.name("myElement"));
 
 ### Locate a PageElement within an iFrame that does not have an ID
-    protected PageElement demoIframe = new PageElement("Demo iFrame", FindBy.name("myDemoFrame"));
-    protected PageElement forecastLink = new PageElement("Forecast Link", In.Frame(demoIframe), FindBy.attributeValue("data-qa", "forecast-link"));
+    PageElement demoIframe = new PageElement("Demo iFrame", FindBy.name("myDemoFrame"));
+    PageElement forecastLink = new PageElement("Forecast Link", In.Frame(demoIframe), FindBy.attributeValue("data-qa", "forecast-link"));
 
 ### Locate a PageElement by a specific attribute and value
-    protected PageElement imageAttributeValue = new PageElement("Image element by attribute value", FindBy.attributeValue("data-qa", "slick-logo"));
+    PageElement imageAttributeValue = new PageElement("Image element by attribute value", FindBy.attributeValue("data-qa", "slick-logo"));
+
+### Locate a PageElement by the text contained in the element
+    PageElement labelByText = new PageElement("Element by text", FindBy.text("Some Text");
+
+### Locate a PageElement relative to a following sibling
+Given this html snippet:
+<div>
+    <input type="checkbox">
+    <label>Need to click</label>
+</div>
+    PageElement checkBox1 = new PageElement("Checkbox", Relative.FollwedBySibling(FindBy.text("Need to click"), "input");
+    
