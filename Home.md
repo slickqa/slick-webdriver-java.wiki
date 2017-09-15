@@ -38,8 +38,8 @@
 ### Locate a PageElement relative to a following sibling
 Given this html snippet:
 \<div>
-    <input type="checkbox">
-    <label>Need to click</label>
-</div>
+    \n<input type="checkbox">
+    \n<label>Need to click</label>
+\n</div>
     PageElement checkBox1 = new PageElement("Checkbox", Relative.FollwedBySibling(FindBy.text("Need to click"), "input");
     
