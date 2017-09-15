@@ -43,6 +43,7 @@ Given this html snippet:
 \</div>
     
 PageElement checkBox1 = new PageElement("Checkbox", Relative.FollowedBySibling(FindBy.text("Need to click"), "input");
+
 This will allow you to interact with the checkbox element that is otherwise not uniquely identifiable.
 
 ### Locate a PageElement relative to a preceding sibling
@@ -53,6 +54,7 @@ Given this html snippet:
 \</div>
     
 PageElement checkBox1 = new PageElement("Checkbox", Relative.PrecededBySibling(FindBy.text("Need to click"), "input");
+
 This will allow you to interact with the checkbox element that is otherwise not uniquely identifiable.
 
 ### Locate a PageElement relative to a descendent
@@ -62,4 +64,5 @@ Given this html snippet:
 \</a>
     
 PageElement link = new PageElement("Link", Relative.Descendent(FindBy.text("Need to click"), "a");
+
 This will allow you to interact with the anchor element that is otherwise not uniquely identifiable.
