@@ -59,7 +59,7 @@ Given this html snippet:
 <a>
     <label>Need to click</label>
 </a>
-
+![descendent html](https://github.com/slickqa/slick-webdriver-java/blob/master/example/descendent.tiff)
     
 PageElement link = new PageElement("Link", Relative.Descendent(FindBy.text("Need to click"), "a");
     
