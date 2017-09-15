@@ -41,5 +41,6 @@ Given this html snippet:
     \<input type="checkbox">
     \<label>Need to click\</label>
 \</div>
-    \PageElement checkBox1 = new PageElement("Checkbox", Relative.FollwedBySibling(FindBy.text("Need to click"), "input");
+    
+PageElement checkBox1 = new PageElement("Checkbox", Relative.FollwedBySibling(FindBy.text("Need to click"), "input");
     
