@@ -52,4 +52,12 @@ Given this html snippet:
 \</div>
     
 PageElement checkBox1 = new PageElement("Checkbox", Relative.PrecededBySibling(FindBy.text("Need to click"), "input");
+
+### Locate a PageElement relative to a descendent
+Given this html snippet:
+\<a>
+    \<label>Need to click\</label>
+\</a>
+    
+PageElement link = new PageElement("Link", Relative.Descendent(FindBy.text("Need to click"), "a");
     
