@@ -39,7 +39,7 @@
 Given this html snippet:
 \<div>
     \<input type="checkbox">
-    \<label>Need to click</label>
+    \<label>Need to click\</label>
 \</div>
     PageElement checkBox1 = new PageElement("Checkbox", Relative.FollwedBySibling(FindBy.text("Need to click"), "input");
     
