@@ -42,7 +42,7 @@ Given this html snippet:
     \<label>Need to click\</label>
 \</div>
     
-PageElement checkBox1 = new PageElement("Checkbox", Relative.FollowedBySibling(FindBy.text("Need to click"), "input");
+PageElement checkBox1 = new PageElement("Checkbox", Relative.FollowedBySibling(new PageElement(FindBy.text("Need to click")), "input");
 
 This will allow you to interact with the checkbox element that is otherwise not uniquely identifiable.
 
@@ -53,7 +53,7 @@ Given this html snippet:
     \<input type="checkbox">
 \</div>
     
-PageElement checkBox1 = new PageElement("Checkbox", Relative.PrecededBySibling(FindBy.text("Need to click"), "input");
+PageElement checkBox1 = new PageElement("Checkbox", Relative.PrecededBySibling(new PageElement(FindBy.text("Need to click")), "input");
 
 This will allow you to interact with the checkbox element that is otherwise not uniquely identifiable.
 
