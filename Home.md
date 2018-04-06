@@ -42,7 +42,8 @@ Given this html snippet:
     \<label>Need to click\</label>
 \</div>
     
-PageElement checkBox1 = new PageElement("Checkbox", Relative.FollowedBySibling(new PageElement(FindBy.text("Need to click")), "input");
+PageElement label = new PageElement(FindBy.text("Need to click"));
+PageElement checkBox1 = new PageElement("Checkbox", Relative.FollowedBySibling(new PageElement(label), "input");
 
 This will allow you to interact with the checkbox element that is otherwise not uniquely identifiable.
 
@@ -52,8 +53,9 @@ Given this html snippet:
     \<label>Need to click\</label>
     \<input type="checkbox">
 \</div>
-    
-PageElement checkBox1 = new PageElement("Checkbox", Relative.PrecededBySibling(new PageElement(FindBy.text("Need to click")), "input");
+   
+PageElement label = new PageElement(FindBy.text("Need to click"));
+PageElement checkBox1 = new PageElement("Checkbox", Relative.PrecededBySibling(label), "input");
 
 This will allow you to interact with the checkbox element that is otherwise not uniquely identifiable.
 
@@ -63,6 +65,7 @@ Given this html snippet:
     \<label>Need to click\</label>
 \</a>
     
-PageElement link = new PageElement("Link", Relative.Descendent(FindBy.text("Need to click"), "a");
+PageElement label = new PageElement(FindBy.text("Need to click"));
+PageElement link = new PageElement("Link", Relative.Descendent(label, "a");
 
 This will allow you to interact with the anchor element that is otherwise not uniquely identifiable.
