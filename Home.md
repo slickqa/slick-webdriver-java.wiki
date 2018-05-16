@@ -37,10 +37,10 @@
 
 ### Locate a PageElement relative to a following sibling
     Given this html snippet:
-    \<div>
-        \<input type="checkbox">
-        \<label>Need to click\</label>
-    \</div>
+    <div>
+        <input type="checkbox">
+        <label>Need to click\</label>
+    </div>
     
     PageElement label = new PageElement(FindBy.text("Need to click"));
     PageElement checkBox1 = new PageElement("Checkbox", Relative.FollowedBySibling(new PageElement(label), "input");
@@ -49,10 +49,10 @@ This will allow you to interact with the checkbox element that is otherwise not 
 
 ### Locate a PageElement relative to a preceding sibling
     Given this html snippet:
-    \<div>
-        \<label>Need to click\</label>
-        \<input type="checkbox">
-    \</div>
+    <div>
+        <label>Need to click\</label>
+        <input type="checkbox">
+    </div>
    
     PageElement label = new PageElement(FindBy.text("Need to click"));
     PageElement checkBox1 = new PageElement("Checkbox", Relative.PrecededBySibling(label), "input");
@@ -61,9 +61,9 @@ This will allow you to interact with the checkbox element that is otherwise not 
 
 ### Locate a PageElement relative to a descendent
     Given this html snippet:
-    \<a>
-        \<label>Need to click\</label>
-    \</a>
+    <a>
+        <label>Need to click\</label>
+    </a>
     
     PageElement label = new PageElement(FindBy.text("Need to click"));
     PageElement link = new PageElement("Link", Relative.Descendent(label, "a");`
