@@ -1,4 +1,3 @@
-`
 ### JavaDoc: http://www.slickqa.com/slick-webdriver-java/
 
 # Examples
@@ -66,8 +65,7 @@ Given this html snippet:
     \<label>Need to click\</label>
 \</a>
     
-PageElement label = new PageElement(FindBy.text("Need to click"));
-PageElement link = new PageElement("Link", Relative.Descendent(label, "a");
+`PageElement label = new PageElement(FindBy.text("Need to click"));`
+`PageElement link = new PageElement("Link", Relative.Descendent(label, "a");`
 
 This will allow you to interact with the anchor element that is otherwise not uniquely identifiable.
-`
