@@ -36,35 +36,35 @@
     PageElement labelByText = new PageElement("Element by text", FindBy.text("Some Text");
 
 ### Locate a PageElement relative to a following sibling
-Given this html snippet:
-\<div>
-    \<input type="checkbox">
-    \<label>Need to click\</label>
-\</div>
+    Given this html snippet:
+    \<div>
+        \<input type="checkbox">
+        \<label>Need to click\</label>
+    \</div>
     
-PageElement label = new PageElement(FindBy.text("Need to click"));
-PageElement checkBox1 = new PageElement("Checkbox", Relative.FollowedBySibling(new PageElement(label), "input");
+    PageElement label = new PageElement(FindBy.text("Need to click"));
+    PageElement checkBox1 = new PageElement("Checkbox", Relative.FollowedBySibling(new PageElement(label), "input");
 
 This will allow you to interact with the checkbox element that is otherwise not uniquely identifiable.
 
 ### Locate a PageElement relative to a preceding sibling
-Given this html snippet:
-\<div>
-    \<label>Need to click\</label>
-    \<input type="checkbox">
-\</div>
+    Given this html snippet:
+    \<div>
+        \<label>Need to click\</label>
+        \<input type="checkbox">
+    \</div>
    
-PageElement label = new PageElement(FindBy.text("Need to click"));
-PageElement checkBox1 = new PageElement("Checkbox", Relative.PrecededBySibling(label), "input");
+    PageElement label = new PageElement(FindBy.text("Need to click"));
+    PageElement checkBox1 = new PageElement("Checkbox", Relative.PrecededBySibling(label), "input");
 
 This will allow you to interact with the checkbox element that is otherwise not uniquely identifiable.
 
 ### Locate a PageElement relative to a descendent
-Given this html snippet:
-\<a>
-    \<label>Need to click\</label>
-\</a>
+    Given this html snippet:
+    \<a>
+        \<label>Need to click\</label>
+    \</a>
     
-PageElement label = new PageElement(FindBy.text("Need to click"));
-PageElement link = new PageElement("Link", Relative.Descendent(label, "a");`
+    PageElement label = new PageElement(FindBy.text("Need to click"));
+    PageElement link = new PageElement("Link", Relative.Descendent(label, "a");`
 This will allow you to interact with the anchor element that is otherwise not uniquely identifiable.
